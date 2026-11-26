@@ -26,6 +26,19 @@ npm install
 
 ### Frontend
 ```bash
+## Screenshots
+
+### Courses Management
+![Courses](screenshots/courses.png)
+
+### Teachers Management
+![Teachers](screenshots/teachers.png)
+
+### Admin Dashboard
+![Admin](screenshots/admin.png)
+
+### Parent Dashboard
+![Parent](screenshots/parent.png)
 npm install
 ng serve
 ```
