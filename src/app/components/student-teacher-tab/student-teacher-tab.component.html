@@ -1,0 +1,32 @@
+<table class="table table-striped text-center">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">FirstName</th>
+        <th scope="col">LastName</th>
+        <th scope="col">Course</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let m of studentsTab">
+          <td>{{m._id}}</td>
+          <td>{{m.firstName}}</td>
+          <td>{{m.lastName}}</td>
+          <td>
+            <!-- Affiche le nom des cours -->
+            <ul>
+              <li *ngFor="let course of m.courses">{{course.name}}</li>
+            </ul>
+          </td>
+        
+          <td>
+            <button type="button" class="btn btn-success" (click)="goToInfo(m._id)">Display</button>
+            <button type="button" class="btn btn-warning" (click)="goToEdit(m._id)">Edit</button>
+            <button type="button" class="btn btn-danger" (click)="delete(m._id)">Delete</button>
+            <button type="button" class="btn btn-info" [routerLink]="['/addNote']">Add Note</button>
+        </td>
+        </tr>
+     
+    </tbody>
+  </table>

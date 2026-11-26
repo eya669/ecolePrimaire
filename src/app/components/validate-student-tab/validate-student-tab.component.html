@@ -1,0 +1,33 @@
+<table class="table table-striped text-center">
+  <thead>
+    <tr>
+      <th scope="col">Courses</th>
+      <th scope="col">Teacher</th>
+      <th scope="col">Students pending</th>
+      <th scope="col">Action</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let course of coursesWithPending">
+      <td>{{ course.name }}</td>
+      <td>{{ course.teacher.firstName }} {{ course.teacher.lastName }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let student of course.pendingStudents">
+            {{ student.firstName }} {{student.lastName }}
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li *ngFor="let student of course.pendingStudents">
+          
+            <button type="button" class="btn btn-success"(click)="approveSubscription(course._id, student._id)">Validate</button>
+            <button tupe="button"  class="btn btn-danger" (click)="rejectSubscription(course._id, student._id)">Reject</button>
+          </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Search for your child's courses</h2>
+
+  <!-- Formulaire de recherche -->
+  <form #searchForm="ngForm" (ngSubmit)="searchCourse()">
+    <div class="form-group">
+      <input 
+        type="text" 
+        class="form-control" 
+        id="phoneNumber" 
+        [(ngModel)]="telChild" 
+        name="phoneNumber" 
+        placeholder="Enter your son's phone number." 
+        required>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <div class="text-danger">{{ erreur }}</div>
+
+  </form>
+
+  
+
+  <div *ngIf="noteTab && noteTab.length > 0" class="mt-4">
+    <h3>List of courses enrolled for the child</h3>
+
+    <table class="table table-striped text-center">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Course</th>
+          <th scope="col">Note</th>
+          <th scope="col">Evaluation</th>
+          <th scope="col">Teacher</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of noteTab">
+          <td>{{ m._id }}</td>
+          <td>{{ m.course.name }}</td>
+          <td>{{ m.note }}</td>
+          <td>{{ m.evaluation }}</td>
+          <td>{{ m.course.teacher.firstName }} {{ m.course.teacher.lastName }}</td>
+          <td>
+            <button type="button" class="btn btn-success" (click)="goToInfo(m._id)">Display</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+ 
+  
+</div>

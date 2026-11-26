@@ -1,0 +1,27 @@
+<table class="table table-striped text-center">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Course</th>
+        <th scope="col">Note</th>
+        <th scope="col">Evaluation</th>
+        <th scope="col">Teacher-Cource</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let m of noteTab">
+          <td>{{m._id}}</td>
+             <td>{{m.course.name}} </td>
+
+          <td>{{m.note}}</td>
+          <td>{{m.evaluation}}</td>
+          <td>{{m.course.teacher.firstName}} {{m.course.teacher.lastName}}</td>
+          <td>
+            <button type="button" class="btn btn-success" (click)="goToInfo(m._id)">Display</button>
+          
+        </td>
+        </tr>
+     
+    </tbody>
+  </table>

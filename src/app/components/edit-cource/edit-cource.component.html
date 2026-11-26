@@ -1,0 +1,29 @@
+<div class=" text-center"  style="margin-top: 50px;">
+    <h2>Edit Course</h2>
+  </div>
+  <div class="site-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+          <form #courseForm="ngForm" (ngSubmit)="editCour()">
+            <div class="form-group">
+              <input type="text" [(ngModel)]="cource.name" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Name">
+            </div>
+            <div class="form-group">
+              <input type="text" [(ngModel)]="cource.description" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Description">
+            </div>  
+            <div class="form-group">
+              <input type="text" [(ngModel)]="cource.dure" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Time">
+            </div>  
+           
+            <div class="form-group">
+              <input type="submit" class="btn btn-primary py-3 px-5" value="Edit Cource">
+            </div>
+          </form>  
+        </div>
+       
+      </div>
+      <div class="col-lg-2"></div>
+    </div>
+  </div>

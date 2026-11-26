@@ -1,0 +1,56 @@
+<div class="text-center" style="margin-top: 50px;">
+  <h2>Search Teacher</h2>
+</div>
+
+<div class="site-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-2"></div>
+      <div class="col-lg-8">
+        <form #searchForm="ngForm" (ngSubmit)="searchTeacherr()">
+          <div class="form-group">
+            <input
+              type="text"
+              [(ngModel)]="speciality"
+              name="speciality"
+              class="form-control"
+              placeholder="Speciality"
+              required
+              #specialityInput="ngModel"
+            />
+            <!-- Message d'erreur si le champ est vide -->
+            <div *ngIf="specialityInput.invalid && specialityInput.touched" class="text-danger">
+              Speciality is required.
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <input type="submit" class="btn btn-primary py-3 px-5" value="Search Teacher" [disabled]="searchForm.invalid" />
+          </div>
+        </form>
+        
+      </div>
+      <div class="col-lg-2"></div>
+    </div>
+  </div>
+
+  <!-- Affichage de la table si des enseignants sont trouvés -->
+  <table class="table table-striped text-center" *ngIf="teachers && teachers.length > 0">
+    <thead>
+      <tr>
+        <th scope="col">First Name</th>
+        <th scope="col">Last Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Speciality</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let teacher of teachers">
+        <td>{{ teacher.firstName }}</td>
+        <td>{{ teacher.lastName }}</td>
+        <td>{{ teacher.email }}</td>
+        <td>{{ teacher.speciality }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

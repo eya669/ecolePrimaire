@@ -1,0 +1,28 @@
+<div class=" text-center"  style="margin-top: 50px;">
+  <h2>login</h2>
+</div>
+<div class="site-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-2"></div>
+      <div class="col-lg-8">
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+          <div class="form-group">
+            <input type="number" [(ngModel)]="user.tel" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Phone">
+          </div>
+          <div class="form-group">
+            <input type="password" [(ngModel)]="user.password" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Password">
+          </div>
+          <div style="color: red;">{{msgEror}}</div>
+
+         
+          <div class="form-group">
+            <input type="submit" class="btn btn-primary py-3 px-5" value="Login">
+          </div>
+        </form>  
+      </div>
+     
+    </div>
+    <div class="col-lg-2"></div>
+  </div>
+</div>

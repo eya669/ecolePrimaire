@@ -1,0 +1,30 @@
+<table class="table table-striped text-center">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Description</th>
+        <th scope="col">Time</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let m of coursesTab">
+          <td>{{m._id}}</td>
+          <td>{{m.name}}</td>
+          <td>{{m.description}}</td>
+          <td>{{m.dure}}</td>
+
+        <td>
+            <button type="button" class="btn btn-success" (click)="goToInfo(m._id)">Display</button>
+            <button type="button" class="btn btn-warning" (click)="goToEdit(m._id)">Edit</button>
+            <button type="button" class="btn btn-danger" (click)="delete(m._id)">Delete</button>
+        </td>
+        </tr>
+     
+    </tbody>
+  </table>
+ 
+  
+  
+  

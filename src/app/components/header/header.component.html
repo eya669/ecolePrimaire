@@ -1,0 +1,137 @@
+<header class="fixed-top header">
+    <!-- top header -->
+   
+    <!-- navbar -->
+    <div class="navigation w-100">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light p-0">
+          <a class="navbar-brand" href="index.html"><img src="assets/images/logo.png" alt="logo"></a>
+          <button class="navbar-toggler rounded-0" type="button" data-toggle="collapse" data-target="#navigation"
+            aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+  
+          <div class="collapse navbar-collapse" id="navigation">
+            <ul class="navbar-nav ml-auto text-center">
+              <li class="nav-item active">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item @@courses">
+                <a class="nav-link" routerLink="course">COURSES</a>
+              </li>
+              <li class="nav-item @@events">
+                <a class="nav-link" href="events">EVENTS</a>
+              </li>
+              <li class="nav-item @@blog">
+                <a class="nav-link" routerLink="teacher">TEACHERS</a>
+              </li>
+              <li class="nav-item @@blog">
+                <a class="nav-link" routerLink="searchTeacher">SEARCH</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && (user.role==='admin'||user.role==='teacher')"  >
+                <a class="nav-link" routerLink="addCourse">ADD COURSE</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && ( user.role==='admin'||user.role==='teacher')"  >
+                <a class="nav-link" routerLink="addNote">ADD NOTE</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && ( user.role==='admin')"  >
+                <a class="nav-link" routerLink="admin">Dashboard</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && ( user.role==='teacher')"  >
+                <a class="nav-link" routerLink="dashbordTeacher">Dashboard</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && ( user.role==='student')"  >
+                <a class="nav-link" routerLink="dashbordStudent">Dashboard</a>
+              </li>
+              <li class="nav-item @@blog"  *ngIf="isLoggedIn()  && ( user.role==='parent')"  >
+                <a class="nav-link" routerLink="dashbordParent">Dashboard</a>
+              </li>
+              <li class="nav-item @@about" *ngIf="!isLoggedIn()">
+                <a class="nav-link" routerLink="login">Login</a>
+              </li>
+              <li class="nav-item @@about" *ngIf="isLoggedIn()">
+                <a class="nav-link" routerLink=""> {{user.fName}} {{user.lName}}</a>
+              </li>
+              <li *ngIf="isLoggedIn() && user.role !== 'teacher'"> <img width="70px" height="60px" style="border-radius: 45%; padding-top: 50%;" src="{{user.img}}" alt=""></li>
+             
+              <li class="nav-item dropdown view" *ngIf="!isLoggedIn()">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+                  aria-haspopup="true" aria-expanded="false">
+                  Signup as
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <a class="dropdown-item"  routerLink="signupTeacher">Teacher</a>
+                  <a class="dropdown-item"  routerLink="signupStudent">Student</a>
+                  <a class="dropdown-item"routerLink="signupParent">Parent</a>
+                </div>
+              </li>
+              <li class="nav-item @@contact" *ngIf="isLoggedIn()">
+                <a class="nav-link"  (click)="logout()">LogOut</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <section class="hero-section overlay bg-cover" data-background="assets/banner/banner-1.jpg">
+    <div class="container">
+      <div class="hero-slider">
+        <!-- slider item -->
+        <div class="hero-slider-item">
+          <div class="row">
+            <div class="col-md-8">
+              <h1 class="text-white" data-animation-out="fadeOutRight" data-delay-out="5" data-duration-in=".3" data-animation-in="fadeInLeft" data-delay-in=".1">Your bright future is our mission</h1>
+              <p class="text-muted mb-4" data-animation-out="fadeOutRight" data-delay-out="5" data-duration-in=".3" data-animation-in="fadeInLeft" data-delay-in=".4">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                tempor
+                incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exer</p>
+              <a href="contact.html" class="btn btn-primary" data-animation-out="fadeOutRight" data-delay-out="5" data-duration-in=".3" data-animation-in="fadeInLeft" data-delay-in=".7">Apply now</a>
+            </div>
+          </div>
+        </div>
+
+     
+      </div>
+    </div>
+  </section>
+  <!-- /hero slider -->
+  
+  <!-- banner-feature -->
+  <section class="bg-gray">
+    <div class="container-fluid p-0">
+      <div class="row no-gutters">
+        <div class="col-xl-4 col-lg-5 align-self-end">
+          <img class="img-fluid w-100" src="assets/images/banner/banner-feature.png" alt="banner-feature">
+        </div>
+        <div class="col-xl-8 col-lg-7">
+          <div class="row feature-blocks bg-gray justify-content-between">
+            <div class="col-sm-6 col-xl-5 mb-xl-5 mb-lg-3 mb-4 text-center text-sm-left">
+              <i class="ti-book mb-xl-4 mb-lg-3 mb-4 feature-icon"></i>
+              <h3 class="mb-xl-4 mb-lg-3 mb-4">Scholorship News</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore
+                et dolore magna aliqua. Ut enim ad</p>
+            </div>
+            <div class="col-sm-6 col-xl-5 mb-xl-5 mb-lg-3 mb-4 text-center text-sm-left">
+              <i class="ti-blackboard mb-xl-4 mb-lg-3 mb-4 feature-icon"></i>
+              <h3 class="mb-xl-4 mb-lg-3 mb-4">Our Notice Board</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore
+                et dolore magna aliqua. Ut enim ad</p>
+            </div>
+            <div class="col-sm-6 col-xl-5 mb-xl-5 mb-lg-3 mb-4 text-center text-sm-left">
+              <i class="ti-agenda mb-xl-4 mb-lg-3 mb-4 feature-icon"></i>
+              <h3 class="mb-xl-4 mb-lg-3 mb-4">Our Achievements</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore
+                et dolore magna aliqua. Ut enim ad</p>
+            </div>
+            <div class="col-sm-6 col-xl-5 mb-xl-5 mb-lg-3 mb-4 text-center text-sm-left">
+              <i class="ti-write mb-xl-4 mb-lg-3 mb-4 feature-icon"></i>
+              <h3 class="mb-xl-4 mb-lg-3 mb-4">Admission Now</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore
+                et dolore magna aliqua. Ut enim ad</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

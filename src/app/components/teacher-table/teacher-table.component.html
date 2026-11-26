@@ -1,0 +1,47 @@
+<table class="table table-striped text-center">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">FirstName</th>
+      <th scope="col">LastName</th>
+      <th scope="col">Course</th>
+      <th scope="col">students</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of teacherTab">
+      <td>{{m._id}}</td>
+      <td>{{m.firstName}}</td>
+      <td>{{m.lastName}}</td>
+      <td>
+        <ul>
+          <li *ngFor="let course of m.courses">{{course.name}}</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li *ngFor="let course of m.courses"> <strong>{{course.name}} </strong>
+            <ul>
+
+              <li *ngFor="let student of course.students">
+                {{student.firstName}} {{student.lastName}}
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </td>
+      <td>
+        <button type="button" class="btn btn-light" (click)="goToInfo(m._id)">Display</button>
+        <button type="button" class="btn btn-warning" (click)="goToEdit(m._id)">Edit</button>
+        <button type="button" class="btn btn-danger" (click)="delete(m._id)">Delete</button>
+
+        <button [disabled]="m.isActive" type="button" class="btn btn-secondary" (click)="validate(m._id)">
+          Validate
+        </button>
+
+      </td>
+    </tr>
+
+  </tbody>
+</table>

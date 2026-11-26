@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'home'" (click)="setActiveTab('home')">Courses</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">Students</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'contact'" (click)="setActiveTab('contact')">Teachers</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'contact1'" (click)="setActiveTab('contact1')">Notes</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'contact2'" (click)="setActiveTab('contact2')">Validate Student</a>
+    </li>
+  </ul>
+
+  <div class="tab-content mt-3">
+    <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'home' }">
+      <app-course-table *ngIf="activeTab === 'home'"></app-course-table>
+    </div>
+    <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'profile' }">
+      <app-students-table *ngIf="activeTab === 'profile'"></app-students-table>
+    </div>
+    <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'contact' }">
+      <app-teacher-table *ngIf="activeTab === 'contact'"></app-teacher-table>
+
+    </div>
+    <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'contact1' }">
+      <app-note-table *ngIf="activeTab === 'contact1'"></app-note-table>
+
+    </div>
+    <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'contact2' }">
+      <app-validate-student-tab *ngIf="activeTab === 'contact2'"></app-validate-student-tab>
+
+    </div>
+  </div>
+  <form #assignForm="ngForm" (ngSubmit)=" assignStudentToTeacher(assignForm)">
+    <div class="form-group">
+      <label for="course">Courses</label>
+      <select [(ngModel)]="assignData.courseId" name="courseId" class="form-control">
+        <option *ngFor="let course of courses" [value]="course._id">{{course.name}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="teacher">Teachers</label>
+      <select [(ngModel)]="assignData.teacherId" name="teacherId" class="form-control">
+        <option *ngFor="let user of teachers" [value]="user._id">{{user.firstName}} {{user.lastName}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="students">Students</label>
+      <select multiple [(ngModel)]="assignData.studentId" name="studentIds" class="form-control">
+        <option *ngFor="let user of students" [value]="user._id">{{user.firstName}} {{user.lastName}}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Affecter</button>
+  </form>
+  
+</div>

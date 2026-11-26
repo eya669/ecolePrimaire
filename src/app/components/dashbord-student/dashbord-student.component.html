@@ -1,0 +1,24 @@
+<div class="container mt-4">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'home'" (click)="setActiveTab('home')">Courses</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">Notes</a>
+      </li>
+    
+      
+    </ul>
+  
+    <div class="tab-content mt-3">
+      <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'home' }">
+        <app-student-cource-tab  *ngIf="activeTab === 'home'"></app-student-cource-tab>
+      </div>
+      <div class="tab-pane fade" [ngClass]="{ 'show active': activeTab === 'profile' }">
+        <app-student-note-tab  *ngIf="activeTab === 'profile'"></app-student-note-tab>
+      </div>
+      
+      
+    </div>
+  </div>
+  

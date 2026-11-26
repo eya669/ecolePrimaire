@@ -1,0 +1,41 @@
+<div class="text-center" style="margin-top: 50px;">
+  <h2>Add Note</h2>
+</div>
+<div class="site-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-2"></div>
+      <div class="col-lg-8">
+        <form #noteForm="ngForm" (ngSubmit)="addNote()" >
+          <div class="form-group">
+            <input type="number" [(ngModel)]="notee.note" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Note" required>
+          </div>
+          <div class="form-group">
+            <input type="text" [(ngModel)]="notee.evaluation" [ngModelOptions]="{standalone:true}" class="form-control" placeholder="Evaluation" required>
+          </div>  
+          
+          <div class="form-group">
+            <label for="course">Select Course:</label>
+            <select [(ngModel)]="notee.course" [ngModelOptions]="{standalone:true}" class="form-control" required>
+              <option value="" disabled selected>Select a course</option>
+              <option *ngFor="let course of courses" [value]="course._id">{{ course.name }}</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="student">Select Student:</label>
+            <select [(ngModel)]="notee.student" [ngModelOptions]="{standalone:true}" class="form-control" required>
+              <option value="" disabled selected>Select a student</option>
+              <option *ngFor="let student of students" [value]="student._id">{{ student.firstName }} {{ student.lastName }}</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <input type="submit" class="btn btn-primary py-3 px-5" value="Add Note" [disabled]="!noteForm.valid">
+          </div>
+        </form>  
+      </div>
+      <div class="col-lg-2"></div>
+    </div>
+  </div>
+</div>
