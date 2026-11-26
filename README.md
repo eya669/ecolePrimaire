@@ -26,22 +26,27 @@ npm install
 
 ### Frontend
 ```bash
-## Screenshots
 
-### Courses Management
-![Courses](screenshots/courses.png)
-
-### Teachers Management
-![Teachers](screenshots/teachers.png)
-
-### Admin Dashboard
-![Admin](screenshots/admin.png)
-
-### Parent Dashboard
-![Parent](screenshots/parent.png)
 npm install
 ng serve
 ```
+
+## Screenshots
+
+### Parent Dashboard
+![Parent Dashboard](screenshots/dash-parent.png)
+
+### Teacher Notes
+![Teacher Notes](screenshots/note-teacher22.png)
+
+### Courses
+![Our Courses](screenshots/our-courses.png)
+
+### Teacher Search
+![Search Teacher](screenshots/search-teacher.png)
+
+### Student Courses
+![Student Courses](screenshots/student-course.png)
 
 ## Author
 Developed as a full-stack web development project.
